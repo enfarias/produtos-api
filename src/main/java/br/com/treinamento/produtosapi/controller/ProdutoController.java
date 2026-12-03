@@ -2,11 +2,14 @@ package br.com.treinamento.produtosapi.controller;
 
 import br.com.treinamento.produtosapi.model.Produto;
 import br.com.treinamento.produtosapi.repository.ProdutoRepository;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Optional;
 import java.util.UUID;
 
 @RestController // Recebe requisições REST
@@ -26,5 +29,10 @@ public class ProdutoController {
         produto.setCodigo(id);
         produtoRepository.save(produto);
         return produto;
+    }
+
+    @GetMapping("{id}")
+    public Produto obterPorId(@PathVariable("id") String id){
+        return produtoRepository.findById(id).orElse(null);
     }
 }
